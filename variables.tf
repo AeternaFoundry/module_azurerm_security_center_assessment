@@ -10,6 +10,11 @@ Required:
         - description (optional)
 Optional:
     - additional_data
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -21,6 +26,12 @@ EOT
       code        = string
       description = optional(string)
     })
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
